@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wtl.glintpip.com/sitemap.xml

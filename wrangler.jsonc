@@ -2,7 +2,7 @@
   // Cloudflare serves everything in "public". No build step.
   "name": "glintpip",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
   // The first deploy creates this address and its certificate by itself.
   "routes": [{ "pattern": "wtl.glintpip.com", "custom_domain": true }]
 }

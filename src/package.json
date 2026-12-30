@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Only builds public/assets/tw.css. Kept out of the root so Cloudflare does not run it.",
+  "scripts": { "css": "tailwindcss -i tailwind.css -o ../public/assets/tw.css --minify" },
+  "devDependencies": { "@tailwindcss/cli": "4.3.4", "tailwindcss": "4.3.4" }
+}

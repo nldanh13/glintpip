@@ -1,0 +1,2 @@
+/* Builds public/assets/tw.css: see "After changing a page" in README.md. */
+@import "tailwindcss" source("../public");

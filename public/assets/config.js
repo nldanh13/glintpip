@@ -22,3 +22,5 @@ window.WTL = {
   // Must be set before the beta opens. Google Play needs a working contact.
   supportEmail: ""
 };
+
+document.documentElement.dataset.look = WTL.look;

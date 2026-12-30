@@ -20,13 +20,13 @@
 <meta name="twitter:title" content="Wings to Light | Raise dragons, light up your island">
 <meta name="twitter:description" content="Hatch dragons from eggs, build a cozy island and play with your alliance. Android closed beta by Glintpip.">
 <meta name="twitter:image" content="https://wtl.glintpip.com/assets/og-image.jpg">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Wings to Light", "url": "https://wtl.glintpip.com/", "image": "https://wtl.glintpip.com/assets/og-image.jpg", "description": "Hatch dragons from eggs, build a cozy island and play with your alliance.", "gamePlatform": "Android", "operatingSystem": "Android 8.0 or newer", "applicationCategory": "GameApplication", "inLanguage": ["en", "vi"], "author": {"@type": "Organization", "name": "Glintpip"}}</script>
+<link rel="icon" type="image/png" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <!-- Every link and setting lives in assets/config.js -->
-<script src="assets/config.js"></script>
-<script>document.documentElement.dataset.look = WTL.look;</script>
-<link rel="stylesheet" href="assets/site.css">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.4"></script>
+<script src="/assets/config.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tw.css">
 </head>
 <body>
 <header class="top">
@@ -36,12 +36,12 @@
       <a class="soft block text-[14px] no-underline" data-link="studioUrl" data-soon="by Glintpip">by Glintpip</a>
     </div>
     <nav aria-label="Main" class="flex items-center gap-1">
-      <span class="hidden lg:flex"><a href="#features">Features</a><a href="#media">Media</a><a href="#join">How to join</a><a href="#faq">FAQ</a></span>
+      <span class="hidden lg:flex"><a href="#dragons">Dragons</a><a href="#features">Features</a><a href="#media">Media</a><a href="#join">How to join</a><a href="#faq">FAQ</a></span>
       <a class="!hidden sm:!inline-flex" data-link="discord" aria-label="Discord" title="Discord"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-5 1.5C.5 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.300-2.100a13 13 0 0 1-1.900-.9l.4-.3a14.200 14.200 0 0 0 12.200 0l.4.3a12.300 12.300 0 0 1-1.900.9l1.300 2.100a19.800 19.800 0 0 0 6-3c.5-5.200-.8-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></svg></a>
       <a class="btn main small ml-1" href="#join">Join beta</a>
       <details id="menu" class="relative lg:hidden">
         <summary class="list-none cursor-pointer grid place-items-center w-11 h-11" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h18M4 13h18M4 19h18"/></svg></summary>
-        <div class="card absolute right-0 top-12 w-52 p-2 flex flex-col"><a href="#features">Features</a><a href="#media">Media</a><a href="#join">How to join</a><a href="#faq">FAQ</a><a data-link="discord" data-soon="Discord opens soon">Discord</a></div>
+        <div class="card absolute right-0 top-12 w-52 p-2 flex flex-col"><a href="#dragons">Dragons</a><a href="#features">Features</a><a href="#media">Media</a><a href="#join">How to join</a><a href="#faq">FAQ</a><a data-link="discord" data-soon="Discord opens soon">Discord</a></div>
       </details>
     </nav>
   </div>
@@ -49,11 +49,11 @@
 
 <main id="top">
   <section class="hero">
-    <div class="sky" aria-hidden="true"><img class="in-dark" src="assets/hero-night.webp" loading="lazy" alt=""><img class="in-light" src="assets/hero-day.webp" loading="lazy" alt=""></div>
+    <div class="sky" aria-hidden="true"><img class="in-dark" src="/assets/hero-night.webp" loading="lazy" alt=""><img class="in-light" src="/assets/hero-day.webp" fetchpriority="high" alt=""></div>
     <div class="wrap stage pt-9 sm:pt-12 text-center">
       <p class="badge"><i></i><span data-closed>Android closed beta, opening soon</span><span data-open hidden>Android closed beta, now open</span></p>
       <h1 class="in-dark mt-5 text-[clamp(48px,10vw,92px)]">Wings to Light</h1>
-      <h1 class="in-light mt-4"><img class="mx-auto w-[min(440px,80vw)]" src="assets/logo.webp" width="960" height="500" alt="Wings to Light"></h1>
+      <h1 class="in-light mt-4"><img class="mx-auto w-[min(440px,80vw)]" src="/assets/logo.webp" width="960" height="500" alt="Wings to Light"></h1>
       <p class="mt-3 mx-auto max-w-[36ch] text-[clamp(19px,2.6vw,24px)] leading-snug">Hatch dragons, raise them on an island of your own, and keep its lights burning.</p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <a class="btn main" href="#join">Join Android beta</a>
@@ -65,34 +65,39 @@
   <section class="pt-12 sm:pt-16">
     <div class="wrap">
       <!-- TRAILER: set "trailer" in assets/config.js to a YouTube id and it replaces this loop. -->
-      <div class="frame mx-auto max-w-[1040px]"><div id="media-slot"><video class="w-full h-full object-cover" src="assets/island-loop.mp4" poster="assets/loop-poster.webp" muted loop playsinline autoplay aria-label="Night falls on the island and the lamps come on, filmed in the game"></video></div></div>
+      <div class="frame mx-auto max-w-[1040px]"><div id="media-slot"><video class="w-full h-full object-cover" src="/assets/island-loop.mp4" poster="assets/loop-poster.webp" muted loop playsinline autoplay aria-label="Night falls on the island and the lamps come on, filmed in the game"></video></div></div>
     </div>
   </section>
 
-  <section id="features" class="py-16 sm:py-20">
+  <section id="dragons" class="py-16 sm:py-20">
+    <div class="wrap">
+      <h2 class="text-[clamp(32px,5vw,48px)]">Meet all thirty dragons</h2>
+      <p class="soft mt-3 max-w-[60ch]">Six families, thirty tempers. Tap a dragon and it will tell you something about itself, in its own words from the game.</p>
+      <!-- Names, families and lines come from the game's own data. -->
+      <div class="cast mt-8" id="cast">
+        <figure class="star" data-el="wood" aria-live="polite">
+          <img src="/assets/dragons/001.webp" width="900" height="900" loading="lazy" alt="Woodland Dragon">
+          <figcaption><blockquote>I just gave a leaf a name.</blockquote><p class="brand text-[26px]" data-name>Woodland Dragon</p><p class="kind"><span data-family>Woodland family</span><span data-element>Wood</span></p></figcaption>
+        </figure>
+        <div class="kins">
+<div class="kin"><h3>Woodland</h3><div><button type="button" data-el="wood" data-id="001" data-fam="Woodland" data-say="I just gave a leaf a name." aria-pressed="true" aria-label="Woodland Dragon" title="Woodland Dragon"><img src="/assets/dragons/001s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="wood" data-id="002" data-fam="Woodland" data-say="Lie still and moss grows. Lovely." aria-pressed="false" aria-label="Moss Dragon" title="Moss Dragon"><img src="/assets/dragons/002s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="wind" data-id="003" data-fam="Woodland" data-say="I counted 40 flowers. And you?" aria-pressed="false" aria-label="Fern Dragon" title="Fern Dragon"><img src="/assets/dragons/003s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="dark" data-id="004" data-fam="Woodland" data-say="Don&#x27;t ask who that mushroom is." aria-pressed="false" aria-label="Spore Dragon" title="Spore Dragon"><img src="/assets/dragons/004s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="wood" data-id="005" data-fam="Woodland" data-say="When I was a seed, this isle was tiny." aria-pressed="false" aria-label="Ancient Oak Dragon" title="Ancient Oak Dragon"><img src="/assets/dragons/005s.webp" width="160" height="160" loading="lazy" alt=""></button></div></div>
+<div class="kin"><h3>Winged</h3><div><button type="button" data-el="fire" data-id="006" data-fam="Winged" data-say="I&#x27;m not scared of water. I just hate it." aria-pressed="false" aria-label="Flame Dragon" title="Flame Dragon"><img src="/assets/dragons/006s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="wind" data-id="007" data-fam="Winged" data-say="That cloud looks just like you." aria-pressed="false" aria-label="Cloud Dragon" title="Cloud Dragon"><img src="/assets/dragons/007s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="lightning" data-id="008" data-fam="Winged" data-say="Come on! I&#x27;m already there!" aria-pressed="false" aria-label="Thunder Dragon" title="Thunder Dragon"><img src="/assets/dragons/008s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="light" data-id="009" data-fam="Winged" data-say="Today will be the best day yet." aria-pressed="false" aria-label="Dawn Dragon" title="Dawn Dragon"><img src="/assets/dragons/009s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="dark" data-id="010" data-fam="Winged" data-say="The sky&#x27;s turning violet. Sit with me?" aria-pressed="false" aria-label="Dusk Dragon" title="Dusk Dragon"><img src="/assets/dragons/010s.webp" width="160" height="160" loading="lazy" alt=""></button></div></div>
+<div class="kin"><h3>Stone</h3><div><button type="button" data-el="earth" data-id="011" data-fam="Stone" data-say="Stones don&#x27;t complain." aria-pressed="false" aria-label="Stone Dragon" title="Stone Dragon"><img src="/assets/dragons/011s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="earth" data-id="012" data-fam="Stone" data-say="I own 12 fine pebbles. Don&#x27;t touch." aria-pressed="false" aria-label="Ore Dragon" title="Ore Dragon"><img src="/assets/dragons/012s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="fire" data-id="013" data-fam="Stone" data-say="My back bakes great potatoes." aria-pressed="false" aria-label="Volcano Dragon" title="Volcano Dragon"><img src="/assets/dragons/013s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="earth" data-id="014" data-fam="Stone" data-say="This place used to be all sand." aria-pressed="false" aria-label="Sandstone Dragon" title="Sandstone Dragon"><img src="/assets/dragons/014s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="ice" data-id="015" data-fam="Stone" data-say="I&#x27;m not aloof. I&#x27;m actually cold." aria-pressed="false" aria-label="Glacier Dragon" title="Glacier Dragon"><img src="/assets/dragons/015s.webp" width="160" height="160" loading="lazy" alt=""></button></div></div>
+<div class="kin"><h3>Serpent</h3><div><button type="button" data-el="water" data-id="016" data-fam="Serpent" data-say="All rivers reach the sea. I asked." aria-pressed="false" aria-label="River Dragon" title="River Dragon"><img src="/assets/dragons/016s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="wind" data-id="017" data-fam="Serpent" data-say="Spin left first, or right?" aria-pressed="false" aria-label="Whirlwind Dragon" title="Whirlwind Dragon"><img src="/assets/dragons/017s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="lightning" data-id="018" data-fam="Serpent" data-say="Worlds are round. So are buns. Hmm." aria-pressed="false" aria-label="Nebula Dragon" title="Nebula Dragon"><img src="/assets/dragons/018s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="light" data-id="019" data-fam="Serpent" data-say="Speak softly, the moon is listening." aria-pressed="false" aria-label="Moon Dragon" title="Moon Dragon"><img src="/assets/dragons/019s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="dark" data-id="020" data-fam="Serpent" data-say="Scared? No? Let me try again." aria-pressed="false" aria-label="Black Serpent Dragon" title="Black Serpent Dragon"><img src="/assets/dragons/020s.webp" width="160" height="160" loading="lazy" alt=""></button></div></div>
+<div class="kin"><h3>Sky</h3><div><button type="button" data-el="wind" data-id="021" data-fam="Sky" data-say="I raced a butterfly. It was a tie." aria-pressed="false" aria-label="Wind Dragon" title="Wind Dragon"><img src="/assets/dragons/021s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="ice" data-id="022" data-fam="Sky" data-say="I just made a snow dragon!" aria-pressed="false" aria-label="Snow Dragon" title="Snow Dragon"><img src="/assets/dragons/022s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="lightning" data-id="023" data-fam="Sky" data-say="I ran round the isle. Twice." aria-pressed="false" aria-label="Lightning Dragon" title="Lightning Dragon"><img src="/assets/dragons/023s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="light" data-id="024" data-fam="Sky" data-say="The flowers face me. How shy I feel." aria-pressed="false" aria-label="Sunlight Dragon" title="Sunlight Dragon"><img src="/assets/dragons/024s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="ice" data-id="025" data-fam="Sky" data-say="You... can see me?" aria-pressed="false" aria-label="Mist Dragon" title="Mist Dragon"><img src="/assets/dragons/025s.webp" width="160" height="160" loading="lazy" alt=""></button></div></div>
+<div class="kin"><h3>Sea</h3><div><button type="button" data-el="water" data-id="026" data-fam="Sea" data-say="Have you had enough water?" aria-pressed="false" aria-label="Water Dragon" title="Water Dragon"><img src="/assets/dragons/026s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="wood" data-id="027" data-fam="Sea" data-say="This island needs more pink." aria-pressed="false" aria-label="Coral Dragon" title="Coral Dragon"><img src="/assets/dragons/027s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="water" data-id="028" data-fam="Sea" data-say="Waves always come back. So do I." aria-pressed="false" aria-label="Wave Dragon" title="Wave Dragon"><img src="/assets/dragons/028s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="ice" data-id="029" data-fam="Sea" data-say="Iceberg ahead! Ah, just a cloud." aria-pressed="false" aria-label="Frostsea Dragon" title="Frostsea Dragon"><img src="/assets/dragons/029s.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" data-el="dark" data-id="030" data-fam="Sea" data-say="This little lamp is for you." aria-pressed="false" aria-label="Abyss Dragon" title="Abyss Dragon"><img src="/assets/dragons/030s.webp" width="160" height="160" loading="lazy" alt=""></button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="pt-4 pb-16 sm:pb-24">
     <div class="wrap">
       <h2 class="text-[clamp(32px,5vw,48px)]">A small island with a lot of wings</h2>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
-      <article class="card lift p-6 sm:p-7">
-        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="var(--icon)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3c5 0 9 8 9 14a9 9 0 0 1-18 0c0-6 4-14 9-14Z"/><path d="m8 15 4 3 4-4 4 4 4-3"/></svg>
-        <h3 class="text-2xl mt-4">Raise dragons from eggs</h3>
-        <p class="soft mt-2">30 species, each with its own look, temper and way of fighting. Feed them, pet them, breed them and choose how each one evolves.</p>
-      </article>
-      <article class="card lift p-6 sm:p-7">
-        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="var(--icon)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M8 13v13h16V13"/><path d="M13 26v-7h6v7"/></svg>
-        <h3 class="text-2xl mt-4">Build an island they live on</h3>
-        <p class="soft mt-2">Raise houses, farms, mines and workshops, then decorate as you like. Your dragons stroll, help with the work and nap wherever they please.</p>
-      </article>
-      <article class="card lift p-6 sm:p-7">
-        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="var(--icon)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 27 7v8c0 7-5 12-11 14C10 27 5 22 5 15V7l11-4Z"/><path d="m11 15 4 4 7-8"/></svg>
-        <h3 class="text-2xl mt-4">Fight side by side</h3>
-        <p class="soft mt-2">Set your team on the field, mix elements and formations, and take on the guardians of twenty stages.</p>
-      </article>
-      <article class="card lift p-6 sm:p-7">
-        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="var(--icon)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="5"/><circle cx="23" cy="13" r="4"/><path d="M2 27c0-6 4-9 9-9s9 3 9 9"/><path d="M22 20c5 0 8 3 8 7"/></svg>
-        <h3 class="text-2xl mt-4">Play with your alliance</h3>
-        <p class="soft mt-2">Help each other build, fight a weekly boss, visit friends and leave a heart or a note on their island.</p>
-      </article>
+      <div class="mt-10 grid gap-14 sm:gap-20">
+      <article class="beat"><img src="/assets/shots/grow.webp" width="1600" height="900" loading="lazy" alt="Three stages of the same red dragon on a green island by the sea"><div><h3 class="text-[clamp(27px,3.4vw,38px)]">Raise a dragon from its egg</h3><p class="soft mt-3 text-[18px]">Hatch the egg, then feed, pet and play with the little one. As it grows you choose how it evolves, and you see the new form before you commit.</p></div></article>
+      <article class="beat"><img src="/assets/shots/wide.webp" width="1600" height="900" loading="lazy" alt="The island from above, with buildings in the middle and dragons all around"><div><h3 class="text-[clamp(27px,3.4vw,38px)]">Build an island they live on</h3><p class="soft mt-3 text-[18px]">Put up farms, mines and workshops, then decorate as you like. Your dragons stroll, help with the work and nap wherever they please. At dusk the lamps come on.</p></div></article>
+      <article class="beat"><img src="/assets/shots/boss.webp" width="1600" height="900" loading="lazy" alt="Five dragons fighting a stone giant on a beach"><div><h3 class="text-[clamp(27px,3.4vw,38px)]">Stand together when it counts</h3><p class="soft mt-3 text-[18px]">Mix elements and formations across twenty stages. Then join an alliance to help each other build and to face a weekly boss, or visit a friend and leave a heart on their island.</p></div></article>
       </div>
     </div>
   </section>
@@ -100,15 +105,13 @@
   <section id="media" class="py-16 sm:py-20 bg-[var(--deep)]">
     <div class="wrap mb-7">
       <h2 class="text-[clamp(32px,5vw,48px)]">Straight from the game</h2>
-      <p class="soft mt-2">Every picture was taken in the current build. Tap one to enlarge it.</p>
+      <p class="soft mt-2">Every picture was taken inside the game. Tap one to enlarge it.</p>
     </div>
     <div class="reel" id="reel" tabindex="0" role="group" aria-label="Screenshots">
-    <button type="button" aria-label="Enlarge: Every dragon grows up, and you choose what it becomes"><img src="assets/shots/grow.webp" width="1600" height="900" loading="lazy" alt="Three stages of the same red dragon on a green island by the sea"><span>Every dragon grows up, and you choose what it becomes</span></button>
-    <button type="button" aria-label="Enlarge: Lamps come on as evening reaches the island"><img src="assets/shots/dusk.webp" width="1600" height="900" loading="lazy" alt="Dragons in the meadow beside the main hall at dusk"><span>Lamps come on as evening reaches the island</span></button>
-    <button type="button" aria-label="Enlarge: Keep the lighthouse: aim the light and turn back the pirates"><img src="assets/shots/lighthouse.webp" width="1600" height="900" loading="lazy" alt="A lighthouse at night with dragons around it and pirate ships approaching"><span>Keep the lighthouse: aim the light and turn back the pirates</span></button>
-    <button type="button" aria-label="Enlarge: Take on the alliance boss together"><img src="assets/shots/boss.webp" width="1600" height="900" loading="lazy" alt="Five dragons fighting a stone giant on a beach"><span>Take on the alliance boss together</span></button>
-    <button type="button" aria-label="Enlarge: See the new form before you commit"><img src="assets/shots/evolve.webp" width="1600" height="900" loading="lazy" alt="The evolution screen of Fire Fang Dragon, level 33"><span>See the new form before you commit</span></button>
-    <button type="button" aria-label="Enlarge: Night on the island, with fireflies out"><img src="assets/shots/night.webp" width="1600" height="900" loading="lazy" alt="The same village at night, lit by lamps"><span>Night on the island, with fireflies out</span></button>
+    <button type="button" aria-label="Enlarge: Night on the island, with fireflies out"><img src="/assets/shots/night.webp" width="1600" height="900" loading="lazy" alt="The village at night, lit by lamps"><span>Night on the island, with fireflies out</span></button>
+    <button type="button" aria-label="Enlarge: Keep the lighthouse: aim the light and turn back the pirates"><img src="/assets/shots/lighthouse.webp" width="1600" height="900" loading="lazy" alt="A lighthouse at night with dragons around it and pirate ships approaching"><span>Keep the lighthouse: aim the light and turn back the pirates</span></button>
+    <button type="button" aria-label="Enlarge: See the new form before you commit"><img src="/assets/shots/evolve.webp" width="1600" height="900" loading="lazy" alt="The evolution screen of Fire Fang Dragon, level 33"><span>See the new form before you commit</span></button>
+    <button type="button" aria-label="Enlarge: Every win brings something home"><img src="/assets/shots/victory.webp" width="1600" height="900" loading="lazy" alt="The victory screen with rewards for Thunder Dragon"><span>Every win brings something home</span></button>
     </div>
   </section>
 
@@ -128,7 +131,7 @@
         <div class="lg:col-span-2"><h3 class="text-3xl">Get a beta spot</h3><p class="soft mt-2">For players aged 13 and over.</p></div>
         <label class="f" for="email">Google Play email (Gmail)<input class="field" id="email" name="email" type="email" required autocomplete="email" placeholder="you@gmail.com"></label>
         <label class="f" for="device">Your Android device (optional)<select class="field" id="device" name="device"><option value="">Choose a brand</option><option>Samsung</option><option>Xiaomi, Redmi or POCO</option><option>OPPO, realme or OnePlus</option><option>vivo</option><option>Google Pixel</option><option>Motorola</option><option>Another brand</option></select></label>
-        <label class="tick lg:col-span-2" for="agree"><input id="agree" name="agree" type="checkbox" value="yes" required><span>I agree to the <a class="a" href="privacy.html">Privacy Policy</a> and would like to receive Closed Beta updates from Glintpip.</span></label>
+        <label class="tick lg:col-span-2" for="agree"><input id="agree" name="agree" type="checkbox" value="yes" required><span>I agree to the <a class="a" href="/privacy">Privacy Policy</a> and would like to receive Closed Beta updates from Glintpip.</span></label>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
         <div class="lg:col-span-2 flex flex-wrap items-center gap-4"><button class="btn main" type="submit">Request a spot</button><p id="signup-say" role="status" class="font-bold"></p></div>
       </form>
@@ -159,14 +162,15 @@
       <p class="brand text-2xl">Wings to Light</p>
       <p class="mt-3 flex flex-wrap gap-x-5 items-center"><a data-link="studioUrl" data-soon="Glintpip">Glintpip</a><a data-link="discord" data-soon="Discord opens soon">Discord</a><a data-mail class="a" data-short></a></p>
     </div>
-    <nav aria-label="Legal" class="flex flex-col">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="delete-account.html">Account &amp; Data Deletion</a>
+    <nav aria-label="More" class="grid sm:grid-cols-2 gap-x-8">
+      <a href="/press">Press kit</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/delete-account">Account &amp; Data Deletion</a>
     </nav>
     <p class="md:col-span-2 text-[15px]">© 2026 Glintpip. All rights reserved.</p>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

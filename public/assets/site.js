@@ -36,6 +36,29 @@
     }
   }
 
+  // Meet the dragons: a tap puts one on the stage.
+  const cast = document.getElementById("cast");
+  if (cast) {
+    const star = cast.querySelector(".star"), pic = star.querySelector("img");
+    cast.addEventListener("click", async e => {
+      const b = e.target.closest(".kin button");
+      if (!b) return;
+      for (const o of $$(".kin button", cast)) o.setAttribute("aria-pressed", String(o === b));
+      const next = new Image();
+      next.src = `/assets/dragons/${b.dataset.id}.webp`;
+      await next.decode().catch(() => {});
+      if (b.getAttribute("aria-pressed") !== "true") return;
+      const { el, fam, say } = b.dataset;
+      star.dataset.el = el; pic.src = next.src; pic.alt = b.title;
+      star.querySelector("blockquote").textContent = say;
+      star.querySelector("[data-name]").textContent = b.title;
+      star.querySelector("[data-family]").textContent = `${fam} family`;
+      star.querySelector("[data-element]").textContent = el[0].toUpperCase() + el.slice(1);
+      star.classList.remove("swap"); void star.offsetWidth; star.classList.add("swap");
+      if (star.getBoundingClientRect().top < 0) star.scrollIntoView({ block: "start" });
+    });
+  }
+
   // Menu on phones closes after a tap.
   const menu = document.getElementById("menu");
   menu?.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });

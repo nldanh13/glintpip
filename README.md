@@ -1,6 +1,6 @@
 # glintpip
 
-Website of the game Wings to Light by Glintpip. Static: four HTML pages and one `assets` folder inside `public`, no build step. Tailwind CSS comes from a CDN.
+Website of the game Wings to Light by Glintpip. Static: the pages and one `assets` folder inside `public`. Cloudflare serves them as they are.
 
 ## Change a link or setting
 
@@ -15,11 +15,19 @@ Edit `public/assets/config.js` only. An empty value shows "coming soon" instead 
 | `trailer` | YouTube video id; replaces the short gameplay loop |
 | `supportEmail` | Shown on every page. It must be a mailbox you can open |
 
+## After changing a page
+
+If you add or remove a Tailwind class in an HTML file, rebuild the style file and commit it: `cd src && npm install && npm run css`. Changing words, links or pictures needs nothing.
+
+The names, families and lines in "Meet all thirty dragons" come from the game's `Client/data/catalog.json` and `voices.json`; the pictures in `assets/dragons` are drawn from the game's own models. If a dragon changes in the game, change it here too.
+
+`public/_headers` lists the outside services the pages may talk to (Formspree, YouTube, Cloudflare). Add the address there before using another one, or the browser blocks it.
+
 ## Hosting
 
 Cloudflare Workers serves the `public` folder at https://wtl.glintpip.com (`wrangler.jsonc`). Once the repository is connected in Cloudflare, every merge into `main` goes live by itself.
 
-If the address changes, change it in `wrangler.jsonc` and in the `<head>` of the four pages.
+If the address changes, change it in `wrangler.jsonc` and in the `<head>` of every page, `robots.txt` and `sitemap.xml`.
 
 ## Before the beta opens
 
@@ -29,6 +37,6 @@ If the address changes, change it in `wrangler.jsonc` and in the `<head>` of the
 
 ## See it on your computer
 
-Open `public/index.html` in a browser.
+Run `npx wrangler dev` and open the address it prints.
 
 Fonts: Baloo 2 and Nunito, SIL Open Font License (`public/assets/fonts`).
