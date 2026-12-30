@@ -1,0 +1,23 @@
+/* ============================================================
+   ALL LINKS AND SETTINGS FOR THE WHOLE SITE. Edit only this file.
+   Leave a value as "" while you do not have it yet: the site then
+   shows "coming soon" instead of a dead link.
+   ============================================================ */
+window.WTL = {
+  // Turn to true on the day testers can really install the game.
+  betaOpen: false,
+
+  // "dark" = midnight and gold, "light" = the sunny island look.
+  look: "dark",
+
+  discord: "",         // https://discord.gg/...
+  googleGroup: "",     // https://groups.google.com/g/...
+  playOptIn: "",       // https://play.google.com/apps/testing/<package name>
+  playStore: "",       // https://play.google.com/store/apps/details?id=<package name>
+  formEndpoint: "",    // https://formspree.io/f/...
+  trailer: "",         // YouTube video id only, for example "dQw4w9WgXcQ"
+  studioUrl: "",       // https://sunwisp.com once the domain is yours
+
+  // Must be a mailbox you can open. Shown on every page.
+  supportEmail: "sunwispstudio.support@gmail.com"
+};
