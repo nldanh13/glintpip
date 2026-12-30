@@ -1,6 +1,6 @@
 {
   // Cloudflare serves everything in "public". No build step.
-  "name": "sunwisp",
+  "name": "glintpip",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
   // The first deploy creates this address and its certificate by itself.
