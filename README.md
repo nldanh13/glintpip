@@ -1,6 +1,6 @@
-# sunwisp
+# glintpip
 
-Website of the game Wings to Light by Sunwisp Studio. Static: four HTML pages and one `assets` folder inside `public`, no build step. Tailwind CSS comes from a CDN.
+Website of the game Wings to Light by Glintpip. Static: four HTML pages and one `assets` folder inside `public`, no build step. Tailwind CSS comes from a CDN.
 
 ## Change a link or setting
 
