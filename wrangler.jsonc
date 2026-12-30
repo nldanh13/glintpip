@@ -3,6 +3,8 @@
   "name": "glintpip",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  // Needed for the preview address Cloudflare makes for each pull request.
+  "previews": {},
   // The first deploy creates this address and its certificate by itself.
   "routes": [{ "pattern": "wtl.glintpip.com", "custom_domain": true }]
 }
