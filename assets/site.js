@@ -10,6 +10,13 @@
     if (a.dataset.soon) (a.querySelector("[data-word]") ?? a).textContent = a.dataset.soon;
   }
   for (const a of $$("[data-mail]")) {
+    if (!c.supportEmail) {
+      a.removeAttribute("href"); a.removeAttribute("class");
+      if ("keep" in a.dataset) { a.className = "btn"; a.setAttribute("aria-disabled", "true"); a.textContent = "Email requests open with the beta"; }
+      else if ("short" in a.dataset) a.textContent = "Support email opens soon";
+      else a.textContent = "our support address (published here before the beta opens)";
+      continue;
+    }
     a.href = `mailto:${c.supportEmail}` + (a.dataset.mail ? `?subject=${encodeURIComponent(a.dataset.mail)}` + (a.dataset.body ? `&body=${encodeURIComponent(a.dataset.body)}` : "") : "");
     if (!("keep" in a.dataset)) a.textContent = c.supportEmail;
   }
@@ -66,7 +73,7 @@
         const r = await fetch(c.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
         if (!r.ok) throw 0;
         form.reset(); say.textContent = "You are on the list. We will email you when it is your turn.";
-      } catch { say.textContent = `That did not go through. Please try again, or write to ${c.supportEmail}.`; }
+      } catch { say.textContent = `That did not go through. Please try again${c.supportEmail ? `, or write to ${c.supportEmail}` : ""}.`; }
       send.disabled = false;
     });
   }

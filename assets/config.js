@@ -8,7 +8,7 @@ window.WTL = {
   betaOpen: false,
 
   // "dark" = midnight and gold, "light" = the sunny island look.
-  look: "dark",
+  look: "light",
 
   discord: "",         // https://discord.gg/...
   googleGroup: "",     // https://groups.google.com/g/...
@@ -18,6 +18,7 @@ window.WTL = {
   trailer: "",         // YouTube video id only, for example "dQw4w9WgXcQ"
   studioUrl: "",       // https://sunwisp.com once the domain is yours
 
-  // Must be a mailbox you can open. Shown on every page.
-  supportEmail: "sunwispstudio.support@gmail.com"
+  // Fill in only after the mailbox exists and is yours: deletion requests go there.
+  // Must be set before the beta opens. Google Play needs a working contact.
+  supportEmail: ""
 };

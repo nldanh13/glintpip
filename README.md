@@ -17,7 +17,7 @@ Edit `assets/config.js` only. An empty value shows "coming soon" instead of a de
 
 ## Before going live
 
-1. Open the support mailbox and send it a test message.
+1. Create the support mailbox, send it a test message, then put its address in `supportEmail`. The site must not go live for testers without it.
 2. Replace `https://wtl.sunwisp.com` in the `<head>` of the four pages with the final address. Social networks read it for the preview picture.
 3. When you own the domain, rename `CNAME.later` to `CNAME`. Do not rename it earlier: GitHub Pages would send visitors to an address that does not work.
 4. Read `privacy.html`, `terms.html` and `delete-account.html` again and compare them with the released game.
