@@ -16,7 +16,7 @@ window.WTL = {
   playStore: "",       // https://play.google.com/store/apps/details?id=<package name>
   formEndpoint: "",    // https://formspree.io/f/...
   trailer: "",         // YouTube video id only, for example "dQw4w9WgXcQ"
-  studioUrl: "",       // https://sunwisp.com once the domain is yours
+  studioUrl: "",       // The studio home page, once there is one
 
   // Fill in only after the mailbox exists and is yours: deletion requests go there.
   // Must be set before the beta opens. Google Play needs a working contact.

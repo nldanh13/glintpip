@@ -1,10 +1,10 @@
 # sunwisp
 
-Website of the game Wings to Light by Sunwisp Studio. Static: four HTML pages and one `assets` folder, no build step. Tailwind CSS comes from a CDN.
+Website of the game Wings to Light by Sunwisp Studio. Static: four HTML pages and one `assets` folder inside `public`, no build step. Tailwind CSS comes from a CDN.
 
 ## Change a link or setting
 
-Edit `assets/config.js` only. An empty value shows "coming soon" instead of a dead link.
+Edit `public/assets/config.js` only. An empty value shows "coming soon" instead of a dead link.
 
 | Setting | What it does |
 |---|---|
@@ -15,16 +15,20 @@ Edit `assets/config.js` only. An empty value shows "coming soon" instead of a de
 | `trailer` | YouTube video id; replaces the short gameplay loop |
 | `supportEmail` | Shown on every page. It must be a mailbox you can open |
 
-## Before going live
+## Hosting
 
-1. Create the support mailbox, send it a test message, then put its address in `supportEmail`. The site must not go live for testers without it.
-2. Replace `https://wtl.sunwisp.com` in the `<head>` of the four pages with the final address. Social networks read it for the preview picture.
-3. When you own the domain, rename `CNAME.later` to `CNAME`. Do not rename it earlier: GitHub Pages would send visitors to an address that does not work.
-4. Read `privacy.html`, `terms.html` and `delete-account.html` again and compare them with the released game.
-5. The package name in `privacy.html` must match the app on Google Play.
+Cloudflare Workers serves the `public` folder at https://wtl.glintpip.com (`wrangler.jsonc`). Once the repository is connected in Cloudflare, every merge into `main` goes live by itself.
+
+If the address changes, change it in `wrangler.jsonc` and in the `<head>` of the four pages.
+
+## Before the beta opens
+
+1. Create the support address, send it a test message, then put it in `supportEmail`. The site must not open to testers without it.
+2. Read the three legal pages again and compare them with the released game.
+3. The package name in `privacy.html` must match the app on Google Play.
 
 ## See it on your computer
 
-Open `index.html` in a browser.
+Open `public/index.html` in a browser.
 
-Fonts: Baloo 2 and Nunito, SIL Open Font License (`assets/fonts`).
+Fonts: Baloo 2 and Nunito, SIL Open Font License (`public/assets/fonts`).
