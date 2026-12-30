@@ -83,17 +83,17 @@
     box.addEventListener("pointerup", e => { const d = e.clientX - (from ?? e.clientX); from = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
   }
 
-  // Beta sign-up. Sent only when formEndpoint is set.
+  // Beta sign-up. Saved by worker/index.js when signupOpen is true.
   const form = document.getElementById("signup");
   if (form) {
     const say = document.getElementById("signup-say"), send = form.querySelector("button");
-    if (!c.formEndpoint) { send.disabled = true; send.textContent = "Sign-ups open soon"; }
+    if (!c.signupOpen) { send.disabled = true; send.textContent = "Sign-ups open soon"; }
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      if (!c.formEndpoint) return;
+      if (!c.signupOpen) return;
       send.disabled = true; say.textContent = "Sending...";
       try {
-        const r = await fetch(c.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        const r = await fetch("/api/signup", { method: "POST", body: new FormData(form) });
         if (!r.ok) throw 0;
         form.reset(); say.textContent = "You are on the list. We will email you when it is your turn.";
       } catch { say.textContent = `That did not go through. Please try again${c.supportEmail ? `, or write to ${c.supportEmail}` : ""}.`; }

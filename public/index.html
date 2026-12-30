@@ -126,7 +126,7 @@
         <li class="card p-6 flex flex-col"><h3 class="text-2xl">Step 3: Download and play</h3><p class="soft mt-2 mb-6">Install Wings to Light from Google Play, keep it for at least 14 days, and tell us what you think.</p><a class="btn line mt-auto" data-link="playStore" data-soon="Download opens soon">Get it on Google Play</a></li>
       </ol>
 
-      <!-- SIGN-UP FORM: set "formEndpoint" in assets/config.js (Formspree). To use Tally or Google Forms instead, replace this <form> with their embed code. -->
+      <!-- SIGN-UP FORM: "signupOpen" in assets/config.js opens it, worker/index.js saves it. -->
       <form id="signup" class="card mt-10 p-6 sm:p-9 grid gap-5 lg:grid-cols-2">
         <div class="lg:col-span-2"><h3 class="text-3xl">Get a beta spot</h3><p class="soft mt-2">For players aged 13 and over.</p></div>
         <label class="f" for="email">Google Play email (Gmail)<input class="field" id="email" name="email" type="email" required autocomplete="email" placeholder="you@gmail.com"></label>
