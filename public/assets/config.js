@@ -7,6 +7,9 @@ window.WTL = {
   // Turn to true on the day testers can really install the game.
   betaOpen: false,
 
+  // Turn to true to accept beta sign-ups. Needs the D1 database and supportEmail first.
+  signupOpen: false,
+
   // "dark" = midnight and gold, "light" = the sunny island look.
   look: "light",
 
@@ -14,7 +17,6 @@ window.WTL = {
   googleGroup: "",     // https://groups.google.com/g/...
   playOptIn: "",       // https://play.google.com/apps/testing/<package name>
   playStore: "",       // https://play.google.com/store/apps/details?id=<package name>
-  formEndpoint: "",    // https://formspree.io/f/...
   trailer: "",         // YouTube video id only, for example "dQw4w9WgXcQ"
   studioUrl: "",       // The studio home page, once there is one
 
@@ -22,3 +24,5 @@ window.WTL = {
   // Must be set before the beta opens. Google Play needs a working contact.
   supportEmail: ""
 };
+
+document.documentElement.dataset.look = WTL.look;

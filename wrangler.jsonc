@@ -1,8 +1,15 @@
 {
-  // Cloudflare serves everything in "public". No build step.
+  // Cloudflare serves everything in "public". Only the beta sign-up runs code (worker/index.js).
   "name": "glintpip",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
+  // The beta sign-up list. The id is not a secret: only this Cloudflare account can open it.
+  "d1_databases": [{ "binding": "DB", "database_name": "glintpip", "database_id": "c263fb33-5934-4369-9b06-f8a0923ee360" }],
+  // At most 5 sign-ups a minute from one address.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Pull request builds. They get no database, so they can never write to the real list.
+  "previews": { "ratelimits": [{ "name": "LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }] },
   // The first deploy creates this address and its certificate by itself.
   "routes": [{ "pattern": "wtl.glintpip.com", "custom_domain": true }]
 }

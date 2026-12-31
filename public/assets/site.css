@@ -1,6 +1,6 @@
-@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fonts/Baloo2-Bold.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/Nunito-SemiBold.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/Nunito-Bold.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(/assets/fonts/Baloo2-Bold.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(/assets/fonts/Nunito-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(/assets/fonts/Nunito-Bold.woff2) format("woff2")}
 /* Tailwind utilities must win over this file, so everything sits in its "components" layer. */
 @layer theme,base,components,utilities;
 @layer components{
@@ -35,13 +35,41 @@ header.top nav a:not(.btn):hover{color:var(--link)}
 .hero .sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 30%,color-mix(in srgb,var(--deep) 72%,transparent),transparent),linear-gradient(180deg,color-mix(in srgb,var(--deep) 40%,transparent),transparent 40%,transparent 82%,var(--bg))}
 :root[data-look=light] .hero .sky::after{background:radial-gradient(58% 55% at 50% 30%,rgba(255,248,232,.88),transparent),linear-gradient(180deg,transparent 82%,var(--bg))}
 @media(max-width:700px){.hero .stage{padding-bottom:300px}.hero .sky{background:#214b6e}:root[data-look=light] .hero .sky{background:#5da4ae}.hero .sky img{position:absolute;bottom:0;height:440px;object-position:0% 100%}}
+
+.beat{display:grid;gap:22px;align-items:center}
+.beat img{width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}
+@media(min-width:900px){.beat{grid-template-columns:1.55fr 1fr;gap:56px}.beat:nth-child(even){grid-template-columns:1fr 1.55fr}.beat:nth-child(even) img{order:2}}
+
+/* Dragons: the picked one on the left, everyone else by family on the right. */
+[data-el=wood]{--tone:#8fcf6a}[data-el=wind]{--tone:#93dcc8}[data-el=dark]{--tone:#9d8bd6}[data-el=fire]{--tone:#ff9d63}[data-el=lightning]{--tone:#ffd24a}[data-el=light]{--tone:#ffe08a}[data-el=earth]{--tone:#d7a874}[data-el=ice]{--tone:#a5daf4}[data-el=water]{--tone:#66bcea}
+.cast{display:grid;gap:26px}
+.star{margin:0;border-radius:28px;overflow:hidden;color:#4a2a12;display:flex;flex-direction:column;background:radial-gradient(75% 55% at 50% 40%,#fffdf2,transparent),var(--tone);scroll-margin-top:84px}
+.star>img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:18px 18px 0;filter:drop-shadow(0 14px 10px rgba(74,42,18,.2))}
+.star figcaption{margin:0 16px 16px;padding:18px 22px 20px;border-radius:20px;background:#fffdf6}
+.star blockquote{margin:0 0 10px;font-size:20px;line-height:1.35;min-height:2.7em;display:flex;align-items:center}
+.star .kind{display:flex;gap:14px;color:#75553a}
+.star .kind span+span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--tone);border:2px solid #4a2a1233;margin-right:7px}
+.star.swap>img{animation:hop .38s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes hop{from{transform:translateY(26px) scale(.93);opacity:.2}}
+.kins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 26px;align-content:space-between}
+.kin h3{font-size:19px;margin-bottom:8px}
+.kin>div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kin button{padding:0;border:3px solid transparent;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:1;background:color-mix(in srgb,var(--tone) 55%,#fffdf2);transition:transform .15s,border-color .15s}
+.kin button:hover{transform:translateY(-3px)}
+.kin button[aria-pressed=true]{border-color:var(--icon)}
+.kin img{width:100%;height:100%;object-fit:contain}
+@media(min-width:600px) and (max-width:999px){.star{flex-direction:row;align-items:center}.star>img{width:50%;padding:18px}.star figcaption{flex:1}}
+@media(min-width:1000px){.cast{grid-template-columns:minmax(0,430px) 1fr;gap:44px}.kins{grid-template-columns:1fr;gap:10px}.kin{display:grid;grid-template-columns:104px 1fr;align-items:center}.kin h3{margin:0}.kin>div{gap:12px}.kin button{aspect-ratio:auto;height:92px}}
+
+.facts{margin-bottom:0}.facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.facts dt{color:var(--soft)}.facts dd{margin:0}
+.pic{overflow:hidden;display:block}.pic img{width:100%;aspect-ratio:16/9;object-fit:contain}.pic span{display:block;padding:11px 18px}.pic:hover{border-color:var(--gold)}
 .frame{border-radius:24px;overflow:hidden;border:2px solid color-mix(in srgb,var(--gold) 65%,transparent);box-shadow:0 0 70px var(--glow);aspect-ratio:16/9;background:var(--deep)}
 .frame>div>*,.frame>div{width:100%;height:100%;object-fit:cover;border:0}
 :root:not([data-look=light]) .in-light,:root[data-look=light] .in-dark{display:none!important}
 .badge{display:inline-flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:999px;padding:7px 18px;font-size:15px;font-weight:700;color:var(--link);background:color-mix(in srgb,var(--bg) 78%,transparent)}
 .badge i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,calc((100vw - 1180px)/2)) 18px;scrollbar-color:var(--line) transparent}
-.reel button{flex:none;width:min(84vw,620px);scroll-snap-align:center;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.reel button{flex:none;display:flex;flex-direction:column;justify-content:flex-start;width:min(84vw,620px);scroll-snap-align:center;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:zoom-in}
 .reel img{width:100%;aspect-ratio:16/9;object-fit:cover}.reel span{display:block;padding:12px 18px}
 dialog.box{border:0;padding:0;background:transparent;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
 dialog.box::backdrop{background:rgba(4,8,20,.94)}
@@ -66,6 +94,6 @@ details.q p{padding:0 40px 18px 0;color:var(--soft);max-width:70ch}
 .doc ul,.doc ol{margin:10px 0;padding-left:24px}.doc ul{list-style:disc}.doc ol{list-style:decimal}.doc li+li{margin-top:8px}
 .doc .card p,.doc .card li{color:var(--ink)}
 footer.end a{display:inline-flex;align-items:center;min-height:44px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 }

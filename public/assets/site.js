@@ -36,6 +36,29 @@
     }
   }
 
+  // Meet the dragons: a tap puts one on the stage.
+  const cast = document.getElementById("cast");
+  if (cast) {
+    const star = cast.querySelector(".star"), pic = star.querySelector("img");
+    cast.addEventListener("click", async e => {
+      const b = e.target.closest(".kin button");
+      if (!b) return;
+      for (const o of $$(".kin button", cast)) o.setAttribute("aria-pressed", String(o === b));
+      const next = new Image();
+      next.src = `/assets/dragons/${b.dataset.id}.webp`;
+      await next.decode().catch(() => {});
+      if (b.getAttribute("aria-pressed") !== "true") return;
+      const { el, fam, say } = b.dataset;
+      star.dataset.el = el; pic.src = next.src; pic.alt = b.title;
+      star.querySelector("blockquote").textContent = say;
+      star.querySelector("[data-name]").textContent = b.title;
+      star.querySelector("[data-family]").textContent = `${fam} family`;
+      star.querySelector("[data-element]").textContent = el[0].toUpperCase() + el.slice(1);
+      star.classList.remove("swap"); void star.offsetWidth; star.classList.add("swap");
+      if (star.getBoundingClientRect().top < 0) star.scrollIntoView({ block: "start" });
+    });
+  }
+
   // Menu on phones closes after a tap.
   const menu = document.getElementById("menu");
   menu?.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });
@@ -60,17 +83,17 @@
     box.addEventListener("pointerup", e => { const d = e.clientX - (from ?? e.clientX); from = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
   }
 
-  // Beta sign-up. Sent only when formEndpoint is set.
+  // Beta sign-up. Saved by worker/index.js when signupOpen is true.
   const form = document.getElementById("signup");
   if (form) {
     const say = document.getElementById("signup-say"), send = form.querySelector("button");
-    if (!c.formEndpoint) { send.disabled = true; send.textContent = "Sign-ups open soon"; }
+    if (!c.signupOpen) { send.disabled = true; send.textContent = "Sign-ups open soon"; }
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      if (!c.formEndpoint) return;
+      if (!c.signupOpen) return;
       send.disabled = true; say.textContent = "Sending...";
       try {
-        const r = await fetch(c.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        const r = await fetch("/api/signup", { method: "POST", body: new FormData(form) });
         if (!r.ok) throw 0;
         form.reset(); say.textContent = "You are on the list. We will email you when it is your turn.";
       } catch { say.textContent = `That did not go through. Please try again${c.supportEmail ? `, or write to ${c.supportEmail}` : ""}.`; }
